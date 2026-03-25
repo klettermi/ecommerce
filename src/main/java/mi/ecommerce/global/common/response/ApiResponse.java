@@ -10,17 +10,24 @@ public class ApiResponse <T>{
     private String message;
     private T data;
 
-    public static <T> ApiResponse<T> success(T data) {
+    public static <T> ApiResponse<T> success(ResponseCode code, T data) {
         return ApiResponse.<T>builder()
-                .status(200)
-                .message("success")
+                .status(code.getStatus())
+                .message(code.getMessage())
                 .data(data)
                 .build();
     }
 
-    public static <T> ApiResponse<T> error(int status, String message) {
+    public static <T> ApiResponse<T> error(ResponseCode code) {
         return ApiResponse.<T>builder()
-                .status(status)
+                .status(code.getStatus())
+                .message(code.getMessage())
+                .build();
+    }
+
+    public static <T> ApiResponse<T> error(ResponseCode code, String message) {
+        return ApiResponse.<T>builder()
+                .status(code.getStatus())
                 .message(message)
                 .build();
     }
